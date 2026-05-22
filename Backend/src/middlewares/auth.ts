@@ -28,7 +28,7 @@ export const auth = (req:Request, res:Response, next: NextFunction) => {
     }
 }
 
-export const requiredType = (type: 'admin' | 'users' = 'users') => (req: Request, res: Response, next: NextFunction) => {
+export const requiredType = (type: 'admin' | 'users' | 'sellers' = 'users') => (req: Request, res: Response, next: NextFunction) => {
     try{
         if(req.body.user.type === type){
             next();

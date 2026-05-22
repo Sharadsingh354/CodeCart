@@ -25,7 +25,7 @@ export const createPurchasedItemsTable = async () => {
                 project_price INT NOT NULL,
                 purchase_id INT NOT NULL REFERENCES purchases(id),
                 project_id INT NOT NULL REFERENCES projects(id),
-                seller_id INT NOT NULL REFERENCES users(id)
+                seller_id INT NOT NULL REFERENCES sellers(id)
             ); 
         `);
     } catch(err){

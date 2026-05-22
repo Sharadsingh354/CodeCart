@@ -117,7 +117,20 @@ export const userLogIn = async (req: Request, res: Response, next: NextFunction)
 
         if(!pass) return responseHandler(res, 401, false, 'Invalid password.');
         else{
-            setCookie(res, result.rows[0].id);
+            const userId = result.rows[0].id;
+
+            const query2 = `SELECT id FROM sellers WHERE user_id = $1;`;
+
+            const values2 = [userId];
+
+            const result2 = await pool.query(query2, values2)
+
+            if (result2.rows.length === 0) {
+                setCookie(res, {id:userId}, 'users');
+            } else {
+                const sellerId = result2.rows[0].id;
+                setCookie(res, {id:userId, sellerId}, 'sellers')
+            }
             const data = {email, username: result.rows[0].username, name: result.rows[0].name}
             return responseHandler(res, 200, true, 'Successfully login', data);
         }

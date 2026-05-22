@@ -10,7 +10,10 @@ const requiredEnv = [
     'PORT',
     'NODEMAILER_EMAIL',
     'NODEMAILER_EMAIL_PSWD',
-    'REDIS_URL'
+    'REDIS_URL',
+    'CLOUDINARY_API_SECRET',
+    'CLOUDINARY_API_KEY',
+    'CLOUDINARY_CLOUD_NAME'
 ] as const;
 
 requiredEnv.forEach((key) => {
