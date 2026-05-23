@@ -7,6 +7,8 @@ dotenv.config();
 
 const requiredEnv = [
     'DB_URL',
+    'SUPABASE_URL',
+    'SUPABASE_PUBLISHABLE_KEY',
     'PORT',
     'NODEMAILER_EMAIL',
     'NODEMAILER_EMAIL_PSWD',

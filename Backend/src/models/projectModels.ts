@@ -13,7 +13,7 @@ export const createProjectsTable = async () => {
                 price INT NOT NULL,
                 status VARCHAR(20) NOT NULL DEFAULT 'upload_pending' CHECK (status IN ('upload_pending', 'active'))
                 rating NUMERIC(2,1) DEFAULT 0.0 CHECK(rating >= 0 AND rating <= 5.0),
-                storage_url TEXT,
+                project_path TEXT,
                 created_at TIMESTAMP DEFAULT NOW()
             ); 
         `);

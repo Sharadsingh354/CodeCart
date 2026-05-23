@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { responseHandler } from "../utils/responseHandler.js";
-import { pool } from "../config/db.js";
+import { pool, supabase } from "../config/db.js";
 import { setCookie } from "../utils/setCookie.js";
 import { v2 as cloudinary } from 'cloudinary';
 
@@ -114,3 +114,45 @@ export const addProjectImage = async(req: Request, res: Response, next: NextFunc
     }
 }
 
+
+export const generatePresignedUploadUrl = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { fileName, fileType, fileSize } = req.body;
+        const sellerId = req.body.user.sellerId;
+
+        const maxFilesize = 50*1024*1024; //50mb
+        if (fileSize > maxFilesize) {
+            return responseHandler(res, 400, false, 'File size exceeds the 50MB limit.');
+        }
+
+        if (fileType !== 'application/zip' && fileType !== 'application/x-zip-compressed') {
+            return responseHandler(res, 400, false, "Only ZIP files are allowed.");
+        }
+
+        const cleanFileName = `${Date.now()}-${fileName.replace(/[^a-zA-Z0-9.]/g, '_')}`;
+        const filePath = `listings/${sellerId}/${cleanFileName}`;
+
+        const { data, error } = await supabase.storage.from('code-marketplace').createSignedUploadUrl(filePath);
+
+        if (error || !data) {
+            console.error(error);
+            const err = {'message': error?.message || 'Failed to generate upload signature'}
+            next(err);
+            return;
+        }
+
+        return responseHandler(res, 200, true, 'Upload signature created successfully', {uploadUrl : data.signedUrl, path: filePath})
+    } catch (err) {
+        next(err)
+    }
+}
+
+export const uploadProject = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const {projectPath} = req.body;
+        const {sellerId} = req.body.user;
+
+    } catch (err) {
+        next(err);
+    }
+}
